@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Turnos Manicura</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Reservá tu turno</h1>
+    <img src="logo.png" class="logo" id="main-logo" alt="Logo">
+    
+    <div class="form-group">
+      <input type="text" id="nombre" placeholder="Tu nombre" autocomplete="off">
+      <input type="tel" id="whatsapp" placeholder="Tu WhatsApp (ej: 1122334455)" inputmode="numeric">
+      <input type="date" id="fecha">
+    </div>
+
+    <div id="horarios">
+      <p style="font-size: 12px; opacity: 0.8;">Seleccioná una fecha para ver horarios</p>
+    </div>
+
+    <button id="btnReservar">Reservar Turno</button>
+    <button onclick="irAdmin()" class="admin-btn">Panel Administrador</button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

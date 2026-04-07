@@ -1,0 +1,214 @@
+/* Importación de fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url('fondo-manicura.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* Capa de vidrio oscuro para que se lea el texto */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  backdrop-filter: blur(10px) brightness(0.5);
+  background: rgba(0, 0, 0, 0.4);
+  z-index: -1;
+}
+
+.container {
+  max-width: 380px;
+  margin: 40px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(255, 0, 150, 0.3);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* EL ARREGLO DEL LOGO */
+.logo {
+  width: 120px !important;
+  height: 120px !important;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 20px auto;
+  display: block;
+  border: 3px solid #ff00aa;
+  box-shadow: 0 0 15px #ff00aa;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #ff00aa;
+  text-shadow: 0 0 10px #ff00aa;
+  margin-bottom: 25px;
+}
+
+/* Inputs con estilo moderno */
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+input::placeholder { color: rgba(255, 255, 255, 0.6); }
+
+/* Grilla de horarios */
+#horarios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.hora {
+  padding: 12px 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #ff00aa;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.hora.selected {
+  background: #ff00aa;
+  box-shadow: 0 0 15px #ff00aa;
+}
+
+.hora.ocupado {
+  background: rgba(255, 0, 0, 0.3);
+  border-color: #ff4d4d;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: not-allowed;
+}
+
+/* Botones */
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#btnReservar {
+  background: linear-gradient(45deg, #ff00aa, #ff66cc);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 0, 150, 0.4);
+}
+
+.admin-btn {
+  background: transparent;
+  color: #ff66cc;
+  border: 1px solid #ff66cc;
+  margin-top: 10px;
+}
+
+#btnReservar:hover, .admin-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+/* Animación de entrada */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.turno-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 15px;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Estilo para Turno Reservado (Resaltado) */
+.turno-card.reservado {
+  background: rgba(255, 0, 150, 0.25);
+  border-left: 5px solid #ff00aa;
+  box-shadow: 0 4px 15px rgba(255, 0, 150, 0.2);
+}
+
+/* Estilo para Turno Disponible */
+.turno-card.disponible {
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 0.7;
+}
+
+.hora-badge {
+  background: #ff00aa;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-right: 15px;
+}
+
+.cliente-data {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.cliente-data strong { color: #fff; font-size: 16px; }
+.cliente-data small { color: #ff66cc; }
+
+.wa-icon {
+  background: #25d366;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.filter-section input {
+    margin-top: 5px;
+    cursor: pointer;
+}
+/* Esto va al final de tu style.css */
+#horarios p {
+  grid-column: 1 / -1 !important; /* Fuerza a ocupar todo el ancho */
+  text-align: center !important;  /* Fuerza el centrado */
+  width: 100% !important;
+  display: block !important;
+  margin: 20px auto !important;
+  font-size: 16px !important;
+  color: #ff66cc !important; /* Le puse un color rosado para que notes el cambio */
+  font-style: italic;
+  font-weight: bold;
+}
